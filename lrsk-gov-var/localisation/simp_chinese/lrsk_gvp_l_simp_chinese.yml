@@ -2471,7 +2471,7 @@ l_simp_chinese:
  edict_lrsk_gvp_citschol:0 "Promote Citizen Scholarship"
  edict_lrsk_gvp_citschol_desc:0 "We must enable our citizens to pursue their intellectual interests and enrich their communities thereby."
  edict_lrsk_gvp_citschol_tooltip:0 "Gives planets $edict_lrsk_gvp_citschol_effects_common$"
- edict_lrsk_gvp_citschol_no_suitable_planets:0 "§RBecause this gives 1 job per 15 £pop£ §YPops§R, there is no effect if none of your planets have at least 15 £pop£ §YPops§R.§!"
+ edict_lrsk_gvp_citschol_no_suitable_planets:0 "§RBecause this gives 1 job per 30 £pop£ §YPops§R, there is no effect if none of your planets have at least 30 £pop£ §YPops§R.§!"
  edict_lrsk_gvp_citschol_effects_common:0 "Adds §Y1§! £job_lrsk_gvp_job_citscholar£ ['concept_lrsk_gvp_citscholar'] Job per §Y15§! £pop£ §YPops§!."
 
  # Royal Absolutism - Proclamation of Justice
@@ -2504,13 +2504,13 @@ l_simp_chinese:
  lrsk_gvp_rra_fail_cooldown_planet:0 "£trigger_no£ Need to wait §R10 years§! before running another audit on §Y[this.GetName]§!."
  lrsk_gvp_rra_fail_cooldown_empire:0 "£trigger_no£ The §Y[this.owner.GetName]§! needs to wait §R5 years§! before running another audit on one of its colonies."
 
- # Work Allocation Plan
- decision_lrsk_gvp_work_allocation_plan:0 "Work Allocation Plan"
- decision_lrsk_gvp_work_allocation_plan_desc:1 "Due to high unemployment, the colonial government designs, implements, and continually improves a plan to encourage unemployed residents to find jobs (whether on this planet or elsewhere). This will have some regretable impact on the local economy."
+ # Workforce Reallocation Plan
+ decision_lrsk_gvp_work_allocation_plan:0 "$lrsk_gvp_statmod_work_plan$ Plan"
+ decision_lrsk_gvp_work_allocation_plan_desc:1 "The colonial government designs, implements, and continually improves a plan to cajole informally-employed residents into finding more useful work on other worlds. This will have some unfortunate impact on local stability."
  decision_lrsk_gvp_work_allocation_plan_effects:0 "Adds the §H$lrsk_gvp_statmod_work_plan$§! modifier, which gives $lrsk_gvp_statmod_work_plan_effects_common$."
 
- decision_lrsk_gvp_end_work_allocation_plan:0 "End Work Allocation Plan"
- decision_lrsk_gvp_end_work_allocation_plan_desc:1 "Due to satisfactory colonial employment levels, the plan to alleviate unemployment can come to an end."
+ decision_lrsk_gvp_end_work_allocation_plan:0 "End $lrsk_gvp_statmod_work_plan$ Plan"
+ decision_lrsk_gvp_end_work_allocation_plan_desc:1 "Due to satisfactory formal employment levels, the plan to reallocate the informal workforce can come to an end."
  decision_lrsk_gvp_end_work_allocation_plan_effects:0 "Removes the §H$lrsk_gvp_statmod_work_plan$§! modifier, ending $lrsk_gvp_statmod_work_plan_effects_common$."
 
  # Charter Colonial Company
@@ -2658,11 +2658,11 @@ l_simp_chinese:
 
  ### Planet Modifiers
 
- ## Utilitarian Planning - Work Allocation Plan
+ ## Utilitarian Planning - Workforce Reallocation
 
  lrsk_gvp_statmod_work_plan:0 "Workforce Reallocation"
- lrsk_gvp_statmod_work_plan_desc:0 "The colonial government will 'encourage' informally-employed residents to find more useful work on other worlds."
- lrsk_gvp_statmod_work_plan_effects_common:0 "§G+50%§! Automatic Resettlement Chance at the cost of §R-5§! $r_stability$. (Can be ended any time, will automatically end when no £pop£ §YPops§! are unemployed for one month.)"
+ lrsk_gvp_statmod_work_plan_desc:0 "The colonial government is 'encouraging' informally-employed residents to find more useful work on other worlds."
+ lrsk_gvp_statmod_work_plan_effects_common:0 "§G+50%§! Automatic Resettlement Chance at the cost of §R-5§! $r_stability$. (Can be ended any time, will automatically as needed.)"
 
  ## Royal Absolutism - New Aristos
 
