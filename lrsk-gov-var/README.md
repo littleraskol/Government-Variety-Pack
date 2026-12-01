@@ -21,6 +21,10 @@ This mod only adds new things to the game, in new files. There's no possibility 
 
 5. Changes
 
+v9.0.1 (12/??/26) - Post-4.6 Changes/Fixes
+-Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
+-Corp version of Total Zeal can be FanEgal or FanAuth (though you may not remain a corp if you take either ethic to absolute).
+
 v9.0 (11/23/26) - Corona Borealis (4.6) Update
 -Fixed what was needed for compatibility with Stellaris 4.6 (Corona Borealis).
 --'has_megacorp' replaced with 'has_megacorp_dlc'
