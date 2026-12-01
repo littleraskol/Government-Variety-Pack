@@ -1085,10 +1085,13 @@ carrier_event = {
 
 	immediate = {
 		IF = {
-			limit  = {			
-				count_owned_pop_amount = {
-					limit = { is_unemployed = yes  }
-					count < 100
+			limit  = {
+				count_owned_pop_group = {
+					limit = {
+						lrsk_gvp_workforce_can_be_reallocated = yes
+						pop_group_size > 99
+					}
+					count < 1
 				}
 			}
 			remove_modifier = lrsk_gvp_statmod_work_plan

@@ -31,6 +31,15 @@ Replacing "jobs per pop" in some instances.
 ...
 -Changed icon for "Labor-Management Retreat" building (differentiate from new building using similar icon).
 
+v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
+-Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
+--Incidentally fixed an issue with "Promote Citizen Scholarship" - was checking for 1500 pops, not 15... Or 30, which was the actual JPP amount!
+-Work Allocation Planning decision has changed a bit in effects:
+--Now called "Workforce Reallocation" 
+--Penalty is stability hit not trader inefficiency (??).
+--No longer requires "unemployment."
+-Corp version of Total Zeal can be FanEgal or FanAuth (though you may not remain a corp if you take either ethic to absolute).
+
 v9.0 (11/23/26) - Corona Borealis (4.6) Update
 -Fixed what was needed for compatibility with Stellaris 4.6 (Corona Borealis).
 --'has_megacorp' replaced with 'has_megacorp_dlc'
