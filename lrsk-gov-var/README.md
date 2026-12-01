@@ -21,7 +21,7 @@ This mod only adds new things to the game, in new files. There's no possibility 
 
 5. Changes
 
-v9.0.1 (12/??/26) - Post-4.6 Changes/Fixes
+v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
 --Incidentally fixed an issue with "Promote Citizen Scholarship" - was checking for 1500 pops, not 15... Or 30, which was the actual JPP amount!
 -Work Allocation Planning decision has changed a bit in effects:
