@@ -23,6 +23,10 @@ This mod only adds new things to the game, in new files. There's no possibility 
 
 v9.0.1 (12/??/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
+-Work Allocation Planning decision has changed a bit in effects:
+--Now called "Workforce Reallocation" 
+--Penalty is stability hit not trader inefficiency (??).
+--No longer requires "unemployment."
 -Corp version of Total Zeal can be FanEgal or FanAuth (though you may not remain a corp if you take either ethic to absolute).
 
 v9.0 (11/23/26) - Corona Borealis (4.6) Update
