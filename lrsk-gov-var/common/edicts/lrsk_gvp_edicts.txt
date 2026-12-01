@@ -28,7 +28,7 @@ lrsk_gvp_citschol = {
 		custom_tooltip = {
 			fail_text = "edict_lrsk_gvp_citschol_no_suitable_planets"
 			any_owned_planet = {
-				pop_amount > 1400
+				pop_amount > 14
 			}
 		}
 	}
@@ -38,36 +38,36 @@ lrsk_gvp_citschol = {
 		modifier = {
 			weight = 1			
 			any_owned_planet = {
-				AND = {
-					count_owned_pop_amount = {
-						limit = { is_unemployed = yes  }
-						count > 99
+				count_owned_pop_group = {
+					limit = {
+						is_pop_category = civilian
+						pop_group_size > 99
 					}
-					pop_amount > 2400
+					count > 1
 				}
 			}
 		}
 		modifier = {
 			weight = 3			
 			any_owned_planet = {
-				AND = {
-					count_owned_pop_amount = {
-						limit = { is_unemployed = yes  }
-						count > 199
+				count_owned_pop_group = {
+					limit = {
+						is_pop_category = civilian
+						pop_group_size > 199
 					}
-					pop_amount > 4900
+					count > 1
 				}
 			}
 		}
 		modifier = {
 			weight = 5			
 			any_owned_planet = {
-				AND = {
-					count_owned_pop_amount = {
-						limit = { is_unemployed = yes  }
-						count > 299
+				count_owned_pop_group = {
+					limit = {
+						is_pop_category = civilian
+						pop_group_size > 299
 					}
-					pop_amount > 7400
+					count > 1
 				}
 			}
 		}
@@ -75,11 +75,13 @@ lrsk_gvp_citschol = {
 			weight = 5			
 			count_owned_planet = {
 				limit = {
-					count_owned_pop_amount = {
-						limit = { is_unemployed = yes  }
-						count > 99
+					count_owned_pop_group = {
+						limit = {
+							is_pop_category = civilian
+							pop_group_size > 99
+						}
+						count > 1
 					}
-					pop_amount > 2400
 				}
 				count > 1
 			}
@@ -88,11 +90,13 @@ lrsk_gvp_citschol = {
 			weight = 10			
 			count_owned_planet = {
 				limit = {
-					count_owned_pop_amount = {
-						limit = { is_unemployed = yes  }
-						count > 99
+					count_owned_pop_group = {
+						limit = {
+							is_pop_category = civilian
+							pop_group_size > 99
+						}
+						count > 1
 					}
-					pop_amount > 2400
 				}
 				count > 4
 			}
