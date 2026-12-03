@@ -22,7 +22,7 @@ This mod only adds new things to the game, in new files. There's no possibility 
 5. Changes
 
 v9.1 (??/??/??) - New Job Scaling Effects
-Replacing "jobs per pop" in some instances.
+Replacing "jobs per pop" in most instances.
 -Shroud Pockets provide Otherworld Guide jobs scaling with owner's "psionic achievement" (based on techs and traditions).
 --They also account for the possibility of psionic machines.
 -Knight Halls add +10/+20 Realm Cavalier jobs per "valor" tradition gained.
