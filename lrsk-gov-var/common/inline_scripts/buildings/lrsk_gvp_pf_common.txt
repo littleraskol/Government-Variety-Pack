@@ -34,13 +34,21 @@
 		}
 	}
 	
-	# need a "base" modifier even if lacking civic
+	triggered_planet_modifier = {
+		potential = {
+			is_capital = no
+			owner? = { NOT = { has_valid_civic = lrsk_gov_var_civic_republicanism } }
+		}
+		planet_jobs_society_research_produces_mult = 0.05
+		planet_jobs_unity_produces_mult = 0.025
+		mult = $LRSK_GVP_BLVL$
+	}
 	
 	triggered_planet_modifier = {
 		potential = {
 			has_federations_dlc = no
 		}
-		# ??
+		planet_jobs_unity_produces_mult = 0.05
 		mult = $LRSK_GVP_BLVL$
 	}
 	
@@ -48,7 +56,7 @@
 		potential = {
 			has_paragon_dlc = no
 		}
-		# ??
+		pop_amenities_usage_mult = -0.05
 		mult = $LRSK_GVP_BLVL$
 	}
 	
