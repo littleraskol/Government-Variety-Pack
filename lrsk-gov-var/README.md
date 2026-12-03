@@ -25,6 +25,7 @@ v9.1 (??/??/??) - New Job Scaling Effects
 Replacing "jobs per pop" in most instances.
 -Shroud Pockets provide Otherworld Guide jobs scaling with owner's "psionic achievement" (based on techs and traditions).
 --They also account for the possibility of psionic machines.
+--Otherworld Guides get the modifiers to Shroud delve cost/cooldown that previously was a modifier from the origin.
 -Knight Halls add +10/+20 Realm Cavalier jobs per "valor" tradition gained.
 --These are Fortification, Supremacy, Enmity.
 --Lacking a DLC that allows Fortification grants an army morale bonus on base civic and Knight Halls.

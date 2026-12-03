@@ -845,30 +845,12 @@ lrsk_gov_var_job_otherworld_guide = {
 			}
 			unity = 1
 		}
-		#produces = {
-		#	trigger = {
-		#		owner? = {
-		#			has_origin = lrsk_gov_var_origin_shroud_touched
-		#			has_adopted_psionic_tradition = yes
-		#		}
-		#	}
-		#	unity = 1
-		#}
 		produces = {
 			trigger = {
 				owner? = { lrsk_gvp_has_full_psi_conditions = yes }
 			}
 			unity = 1
 		}
-		#produces = {
-		#	trigger = {
-		#		owner? = {
-		#			has_origin = lrsk_gov_var_origin_shroud_touched
-		#			lrsk_gvp_has_full_psi_conditions = yes
-		#		}
-		#	}
-		#	unity = 1
-		#}
 		upkeep = {
 			consumer_goods = 1
 		}
@@ -910,31 +892,22 @@ lrsk_gov_var_job_otherworld_guide = {
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 	}
 
-	triggered_planet_modifier = {
+	triggered_country_modifier = {
 		potential = {
-			owner? = { has_origin = lrsk_gov_var_origin_shroud_touched }
+			has_shroud_dlc = no
 		}
-		planet_stability_add = 1
+		modifier = {
+			shroud_delve_cost = -0.02
+		}
 	}
 
-	triggered_planet_modifier = {
+	triggered_country_modifier = {
 		potential = {
-			owner? = {
-				has_origin = lrsk_gov_var_origin_shroud_touched
-				has_adopted_psionic_tradition = yes
-			}
+			has_shroud_dlc = yes
 		}
-		planet_stability_add = 1
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			owner? = {
-				has_origin = lrsk_gov_var_origin_shroud_touched
-				lrsk_gvp_has_full_psi_conditions = yes
-			}
+		modifier = {
+			shroud_delve_cooldown = -0.02
 		}
-		planet_stability_add = 1
 	}
 
 	weight = {
