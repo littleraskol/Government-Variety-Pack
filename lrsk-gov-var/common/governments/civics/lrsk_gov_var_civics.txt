@@ -51,11 +51,22 @@ lrsk_gov_var_civic_elected_clergy = {
 		#}
 	}
 
-  modifier = {
-    job_lrsk_gov_var_job_pastor_per_pop = 0.025
-    pop_factions_produces_mult = 0.1
-	add_attunement_the_cradle_of_souls = @civic_attunement1
-  }
+	modifier = {
+		pop_factions_produces_mult = 0.1
+		add_attunement_the_cradle_of_souls = @civic_attunement1
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			has_grand_archive_dlc = no
+		}
+		modifier = {
+			official_exp_gain = 0.2
+		}
+		show_if_trigger_false = no
+		show_trigger_if_false = no
+		show_trigger_if_true = no
+	}
 }
 
 #Ascetic Virtues (Not Materialist) - This culture's religious beliefs include strict dietary and exercise requirements which help the body as much as the mind. (+15 years to leader age, +10% pop growth rate)
