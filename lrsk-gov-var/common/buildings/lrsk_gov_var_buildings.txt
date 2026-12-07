@@ -248,6 +248,28 @@ lrsk_gvp_bldg_public_plaza = {
 	}
 }
 
+# Divinity School
+lrsk_gvp_bldg_divinity_school = {
+	inline_script = {
+		script = buildings/lrsk_gvp_ms_common
+		LRSK_GVP_BLVL = 1
+		LRSK_GVP_MAJOR = ""
+	}
+
+	upgrades = {
+		"lrsk_gvp_bldg_theology_college"
+	}
+}
+
+# Theological College
+lrsk_gvp_bldg_theology_college = {	
+	inline_script = {
+		script = buildings/lrsk_gvp_ms_common
+		LRSK_GVP_BLVL = 2
+		LRSK_GVP_MAJOR = "major_"
+	}
+}
+
 ## Branch Office Buildings
 
 # These buildings are limited to certain civic holders, so provides less "comparative" advantage.

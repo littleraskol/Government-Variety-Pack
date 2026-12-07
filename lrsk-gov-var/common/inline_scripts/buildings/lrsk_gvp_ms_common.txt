@@ -1,0 +1,73 @@
+	icon = lrsk_gvp_bldg_ec_conclave_$LRSK_GVP_BLVL$
+	
+	base_cap_amount = 1
+	position_priority = 100
+	exempt_from_ai_planet_specialization = no
+
+	base_buildtime = @b$LRSK_GVP_BLVL$_time
+	
+	category = government
+
+	building_sets = {
+		government
+	}
+
+	potential = {
+		owner? = { has_valid_civic = lrsk_gov_var_civic_elected_clergy }
+	}
+	
+	allow = {
+		NOR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+		}
+		has_$LRSK_GVP_MAJOR$upgraded_capital = yes
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = @b$LRSK_GVP_BLVL$_minerals
+		}
+		upkeep = {
+			energy = @b$LRSK_GVP_BLVL$_upkeep
+		}
+	}
+	
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { NOT = { has_valid_civic = lrsk_gov_var_civic_elected_clergy } }
+		}
+		planet_jobs_society_research_produces_mult = 0.05
+		planet_jobs_unity_produces_mult = 0.025
+		mult = $LRSK_GVP_BLVL$
+	}
+	
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { has_valid_civic = lrsk_gov_var_civic_elected_clergy }
+			has_grand_archive_dlc = no
+		}
+		planet_jobs_unity_produces_mult = 0.05
+		mult = $LRSK_GVP_BLVL$
+	}
+	
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { has_valid_civic = lrsk_gov_var_civic_elected_clergy }
+		}
+		job_lrsk_gov_var_job_pastor_add = 100
+		mult = $LRSK_GVP_BLVL$
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_valid_civic = lrsk_gov_var_civic_elected_clergy
+				is_variable_set = lrsk_gvp_num_piety_trads
+				check_variable = { which = lrsk_gvp_num_piety_trads value > 0 }
+			}
+		}
+		job_lrsk_gov_var_job_pastor_add = $LRSK_GVP_BLVL$0
+		mult = owner.lrsk_gvp_num_piety_trads
+	}
