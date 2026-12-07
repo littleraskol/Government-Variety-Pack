@@ -23,6 +23,7 @@ This mod only adds new things to the game, in new files. There's no possibility 
 
 v9.0.? (??/??/??) - 
 -Academy State and Scholastic Commonwealth governments now require either Technocracy or Civil Education, rather than just the former.
+-Institutionalized Collectivism is incompatible with Shared Burdens (this should always have been the case, but seems to be a long-standing oversight.)
 
 v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).

@@ -959,7 +959,7 @@ event = {
 		# Offers a gov change option (or forces one) if empire has newly invalid combo
 		every_country = {
 			limit = {
-				NOT = { has_country_flag = lrsk_fixed_invalid_civics_v822 } # Update this for every version where a conflict is created.
+				NOT = { has_country_flag = lrsk_fixed_invalid_civics_v90x } # Update this for every version where a conflict is created.
 				lrsk_has_gvp_possible_invalidated_civic = yes
 			}
 			country_event = { id = lrsk_government_variety_pack_backend.2003 days = 1 }
@@ -1743,7 +1743,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		NOT = { has_country_flag = lrsk_fixed_invalid_civics_v822 } # Update this for every version where a conflict is created.
+		NOT = { has_country_flag = lrsk_fixed_invalid_civics_v90x } # Update this for every version where a conflict is created.
 		lrsk_has_gvp_possible_invalidated_civic = yes
 	}
 
@@ -1767,7 +1767,7 @@ country_event = {
 				mult = trigger:empire_size
 			}
 		}
-		set_country_flag = lrsk_fixed_invalid_civics_v822
+		set_country_flag = lrsk_fixed_invalid_civics_v90x
 	}
 
 	option = { name = OK }
