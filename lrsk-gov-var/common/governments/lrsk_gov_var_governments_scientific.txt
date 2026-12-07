@@ -41,7 +41,10 @@ lrsk_gov_var_gov_academy_state = {
 
 	possible = {
 		has_auth_oligarchic = yes
-		has_valid_civic = civic_technocracy
+		OR = {
+			has_valid_civic = civic_technocracy
+			has_valid_civic = civic_civil_education
+		}
 		has_valid_civic = lrsk_gov_var_civic_enlightened_liberalism
 	}
 
@@ -49,6 +52,11 @@ lrsk_gov_var_gov_academy_state = {
 
 	weight = {
 		base = @lrsk_gov_civic_weight_low_L1
+		modifier = {
+			factor = 2
+			has_valid_civic = civic_technocracy
+			has_valid_civic = civic_civil_education
+		}
 	}
 }
 
@@ -58,7 +66,10 @@ lrsk_gov_var_gov_scholastic_commonwealth = {
 
 	possible = {
 		has_auth_democratic = yes
-		has_valid_civic = civic_technocracy
+		OR = {
+			has_valid_civic = civic_technocracy
+			has_valid_civic = civic_civil_education
+		}
 		OR = {
 			has_valid_civic = lrsk_gov_var_civic_enlightened_liberalism
 			has_valid_civic = lrsk_gov_var_civic_lifelong_learning
@@ -69,5 +80,10 @@ lrsk_gov_var_gov_scholastic_commonwealth = {
 
 	weight = {
 		base = @lrsk_gov_civic_weight_low_L1
+		modifier = {
+			factor = 2
+			has_valid_civic = civic_technocracy
+			has_valid_civic = civic_civil_education
+		}
 	}
 }
