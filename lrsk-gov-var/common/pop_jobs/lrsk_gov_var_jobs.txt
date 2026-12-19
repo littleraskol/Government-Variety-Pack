@@ -537,6 +537,24 @@ lrsk_gov_var_job_knight = {
 			condition_string = SPECIALIST_JOB_TRIGGER
 			building_icon = lrsk_gov_var_bldg_hall_of_honor
 		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = penal_colony
+			}
+			name = lrsk_gvp_job_prison_knight
+			desc = lrsk_gvp_job_prison_knight_plural
+			weight = 5
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = slave_colony
+			}
+			name = lrsk_gvp_job_thrall_knight
+			desc = lrsk_gvp_job_thrall_knight_plural
+			weight = 5
+		}
 	}
 	#clothes_texture_index = 4
 
@@ -723,7 +741,16 @@ lrsk_gov_var_job_pastor = {
 	swappable_data = {
 		default = {
 			condition_string = SPECIALIST_JOB_TRIGGER
-			building_icon = building_temple
+			building_icon = lrsk_gvp_bldg_divinity_school
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = penal_colony
+			}
+			name = lrsk_gvp_job_prison_pastor
+			desc = lrsk_gvp_job_prison_pastor_desc
+			weight = 5
 		}
 	}
 	#clothes_texture_index = 3
@@ -1199,7 +1226,16 @@ lrsk_gvp_job_civic_leader = {
 	swappable_data = {
 		default = {
 			condition_string = SPECIALIST_JOB_TRIGGER
-			building_icon = building_capital
+			building_icon = lrsk_gvp_bldg_public_forum
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = resort_colony
+			}
+			name = lrsk_gvp_resort_civic_leader
+			desc = lrsk_gvp_resort_civic_leader_desc
+			weight = 5
 		}
 	}
 	#clothes_texture_index = 3

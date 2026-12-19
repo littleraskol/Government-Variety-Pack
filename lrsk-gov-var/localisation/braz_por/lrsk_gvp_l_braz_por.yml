@@ -2354,18 +2354,33 @@ l_braz_por:
  job_lrsk_gov_var_job_knight_plural:0 "$job_lrsk_gov_var_job_knight$s"
  job_lrsk_gov_var_job_knight_desc:0 "Minor warrior gentry who have become an integral part of the modern state and military apparatus. Still, they uphold an ancient code: defend the realm, protect the weak, maintain order, and see justice done."
  job_lrsk_gov_var_job_knight_effect_desc:1 "£job_lrsk_gov_var_job_knight£ $job_lrsk_gov_var_job_knight_plural$ increase £mod_country_naval_cap_add£ §Y$MOD_COUNTRY_NAVAL_CAP_ADD$§!, spawn £defense_army£ §YDefense Armies§!, decrease $type_crime$, and increase $r_stability$."
- mod_job_lrsk_gov_var_job_knight_add:0 "$job_lrsk_gov_var_job_knight$ Jobs"
- mod_job_lrsk_gov_var_job_knight_per_pop:0 "§G+1§! $job_lrsk_gov_var_job_knight$ Job per $VALUE$ §YPop§!"
+ mod_job_lrsk_gov_var_job_knight_add:0 "[lrsk_gov_var_job_knight.GetName] Jobs"
+ mod_job_lrsk_gov_var_job_knight_per_pop:0 "§G+1§! [lrsk_gov_var_job_knight.GetName] Job per $VALUE$ §YPop§!"
  mod_job_lrsk_gov_var_job_knight_per_pop_short:0 "\n\n§G+1§! £mod_job_lrsk_gov_var_job_knight_add£ per $VALUE$ £pop£"
+ 
+ # Penitent Crusader (swap for Prison World)
+ job_lrsk_gvp_job_prison_knight:0 "Penitent Crusader"
+ job_lrsk_gvp_job_prison_knight_plural:0 "$job_lrsk_gvp_job_prison_knight$s"
+ job_lrsk_gvp_job_prison_knight_desc:0 "Reformed criminals who have undergone martial training under a moral code emphasizing repentance, corrective punishment of the wayward, and purification through service to the realm."
+ 
+ # Honored Janissary (swap for Thrall World)
+ job_lrsk_gvp_job_thrall_knight:0 "Honored Janissary"
+ job_lrsk_gvp_job_thrall_knight_plural:0 "$job_lrsk_gvp_job_thrall_knight$s"
+ job_lrsk_gvp_job_thrall_knight_desc:0 "Former slaves who earned their freedom under a vow to defend the realm with their lives and uphold the order of its proper hierarchy."
 
  #Pastor
  job_lrsk_gov_var_job_pastor:0 "Pastor"
  job_lrsk_gov_var_job_pastor_plural:0 "$job_lrsk_gov_var_job_pastor$s"
  job_lrsk_gov_var_job_pastor_desc:0 "The elected ministers of their communities, these spiritual leaders serve local confessional needs."
  job_lrsk_gov_var_job_pastor_effect_desc:1 "£job_lrsk_gov_var_job_pastor£ $job_lrsk_gov_var_job_pastor_plural$ turn $r_consumer_goods$ into $r_unity$ and $r_amenities$."
- mod_job_lrsk_gov_var_job_pastor_add:0 "$job_lrsk_gov_var_job_pastor$ Jobs"
- mod_job_lrsk_gov_var_job_pastor_per_pop:0 "§G+1§! $job_lrsk_gov_var_job_pastor$ Job per $VALUE$ §YPop§!"
+ mod_job_lrsk_gov_var_job_pastor_add:0 "[lrsk_gov_var_job_pastor.GetName] Jobs"
+ mod_job_lrsk_gov_var_job_pastor_per_pop:0 "§G+1§! [lrsk_gov_var_job_pastor.GetName] Job per $VALUE$ §YPop§!"
  mod_job_lrsk_gov_var_job_pastor_per_pop_short:0 "\n\n§G+1§! £mod_job_lrsk_gov_var_job_pastor_add£ per $VALUE$ £pop£"
+ 
+ # Penitent Minister (swap for Prison World)
+ job_lrsk_gvp_job_prison_pastor:0 "Penitent Minister"
+ job_lrsk_gvp_job_prison_pastor_plural:0 "$job_lrsk_gvp_job_prison_pastor$s"
+ job_lrsk_gvp_job_prison_pastor_desc:0 "Convicts who have devoted themselves to the faith, and through study have become trustees of the spiritual needs of their fellow inmates."
 
  #Otherworld Guide
  job_lrsk_gov_var_job_otherworld_guide:0 "Otherworld Guide"
@@ -2485,9 +2500,14 @@ l_braz_por:
  job_lrsk_gvp_job_civic_leader_plural:0 "$job_lrsk_gvp_job_civic_leader$s"
  job_lrsk_gvp_job_civic_leader_desc:0 "Local notables involved in reform political movements, voluntary organizations, lobbying, charitable efforts, and neighborhood services."
  job_lrsk_gvp_job_civic_leader_effect_desc:1 "£job_lrsk_gvp_job_civic_leader£ $job_lrsk_gvp_job_civic_leader_plural$ turn $r_consumer_goods$ and $r_trade$ into $r_unity$ and $r_amenities$. Additionally:\n- On the capital world, they increase $MOD_COUNCIL_AGENDA_PROGRESS_SPEED$ and decrease $mod_council_agenda_early_activation_cost_mult$.\n- On other colonies, they increase $MOD_PLANET_DECISION_ENACT_SPEED_MULT$ and decrease $MOD_PLANETARY_ASCENSION_COST_MULT$."
- mod_job_lrsk_gvp_job_civic_leader_add:0 "$job_lrsk_gvp_job_civic_leader$ Jobs"
- mod_job_lrsk_gvp_job_civic_leader_per_pop:0 "§G+1§! $job_lrsk_gvp_job_civic_leader$ Job per $VALUE$ §YPop§!"
+ mod_job_lrsk_gvp_job_civic_leader_add:0 "[lrsk_gvp_job_civic_leader.GetName] Jobs"
+ mod_job_lrsk_gvp_job_civic_leader_per_pop:0 "§G+1§! [lrsk_gvp_job_civic_leader.GetName] Job per $VALUE$ §YPop§!"
  mod_job_lrsk_gvp_job_civic_leader_per_pop_short:0 "\n\n§G+1§! £mod_job_lrsk_gvp_job_civic_leader_add£ per $VALUE$ £pop£"
+ 
+ # Relaxation Advocate (swap for Resort World)
+ job_lrsk_gvp_resort_civic_leader:0 "Relaxation Advocate"
+ job_lrsk_gvp_resort_civic_leader_plural:0 "$job_lrsk_gvp_resort_civic_leader$s"
+ job_lrsk_gvp_resort_civic_leader_desc:0 "These long-term repeat tourists have been invited into advisory committees on improving resort programs, entertainment, and amenities."
 
  ## Edicts
 
