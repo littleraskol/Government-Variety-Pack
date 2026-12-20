@@ -964,6 +964,16 @@ event = {
 		OR = {
 			any_country = { lrsk_has_gvp_possible_invalidated_civic = yes }
 			any_country = { lrsk_has_bugged_civic = yes }
+			any_country = {
+				is_ai = no
+				NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+				OR = {
+					has_civic = lrsk_gov_var_civic_republicanism
+					has_civic = lrsk_gov_var_civic_elected_clergy
+					has_civic = lrsk_gov_var_civic_chivalry
+					has_origin = lrsk_gov_var_origin_shroud_touched
+				}
+			}
 		}
 	}
 
@@ -984,6 +994,22 @@ event = {
 				lrsk_has_bugged_civic = yes
 			}
 			country_event = { id = lrsk_government_variety_pack_backend.2004 days = 3 }
+		}
+		
+		# Explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
+		# Eventually delete this
+		every_country = {
+			limit = {
+				is_ai = no
+				NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+				OR = {
+					has_civic = lrsk_gov_var_civic_republicanism
+					has_civic = lrsk_gov_var_civic_elected_clergy
+					has_civic = lrsk_gov_var_civic_chivalry
+					has_origin = lrsk_gov_var_origin_shroud_touched
+				}
+			}
+			country_event = { id = lrsk_government_variety_pack_backend.103 days = 3 }
 		}
 	}
 }
@@ -1081,6 +1107,53 @@ country_event = {
 		}
 	}
 	
+}
+
+# Explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
+country_event = {
+	id = lrsk_government_variety_pack_backend.103
+	title = lrsk_government_variety_pack_backend.103.name
+	desc = {
+		text = lrsk_government_variety_pack_backend.103.desc
+		success_text = {
+			text = lrsk_government_variety_pack_backend.103.shroud
+			has_origin = lrsk_gov_var_origin_shroud_touched
+		}
+		success_text = {
+			text = lrsk_government_variety_pack_backend.103.repub
+			has_civic = lrsk_gov_var_civic_republicanism
+		}
+		success_text = {
+			text = lrsk_government_variety_pack_backend.103.clergy
+			has_civic = lrsk_gov_var_civic_elected_clergy
+		}
+		success_text = {
+			text = lrsk_government_variety_pack_backend.103.knights
+			has_civic = lrsk_gov_var_civic_chivalry
+		}
+	}
+	picture = GFX_evt_announcement
+	is_triggered_only = yes
+	location = this.capital_scope
+
+	trigger = {
+		is_ai = no
+		NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+		OR = {
+			has_civic = lrsk_gov_var_civic_republicanism
+			has_civic = lrsk_gov_var_civic_elected_clergy
+			has_civic = lrsk_gov_var_civic_chivalry
+			has_origin = lrsk_gov_var_origin_shroud_touched
+		}
+	}
+
+	option = { 
+		name = lrsk_government_variety_pack_backend.103.end
+	}
+
+	after = {
+		set_country_flag = lrsk_gvp_scaling_warning_shown
+	}
 }
 
 ## Civic Cleanup Tasks
