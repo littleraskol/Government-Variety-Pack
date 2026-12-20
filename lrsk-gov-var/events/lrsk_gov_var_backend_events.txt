@@ -76,6 +76,18 @@ country_event = {
 			capital_scope = { add_building = lrsk_gov_var_bldg_hall_of_honor }
 		}
 
+		# Elected Clergy - Start w/ Divinity School
+		IF = {
+			limit = { has_valid_civic= lrsk_gov_var_civic_elected_clergy }
+			capital_scope = { add_building = lrsk_gvp_bldg_divinity_school }
+		}
+
+		# Republicanism - Start w/ Public Forum
+		IF = {
+			limit = { has_valid_civic= lrsk_gov_var_civic_republicanism }
+			capital_scope = { add_building = lrsk_gvp_bldg_public_forum }
+		}
+
 		## Escape routes for possible boxed-in starts
 
 		# Find escape routes for human players first
