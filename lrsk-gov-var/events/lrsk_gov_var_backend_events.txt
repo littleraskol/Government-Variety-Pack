@@ -1114,7 +1114,7 @@ country_event = {
 	id = lrsk_government_variety_pack_backend.103
 	title = lrsk_government_variety_pack_backend.103.name
 	desc = lrsk_government_variety_pack_backend.103.desc
-	picture = GFX_evt_announcement
+	picture = GFX_evt_lrsk_gvp_explain_scaling_changes
 	is_triggered_only = yes
 	location = this.capital_scope
 
@@ -1129,8 +1129,25 @@ country_event = {
 		}
 	}
 
-	option = { 
-		name = lrsk_government_variety_pack_backend.103.end
+	option = {
+		trigger = { has_origin = lrsk_gov_var_origin_shroud_touched }
+		name = lrsk_government_variety_pack_backend.103.shroud
+		custom_tooltip = lrsk_government_variety_pack_backend.103.shroud.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_republicanism }
+		name = lrsk_government_variety_pack_backend.103.repub
+		custom_tooltip = lrsk_government_variety_pack_backend.103.repub.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_elected_clergy }
+		name = lrsk_government_variety_pack_backend.103.clergy
+		custom_tooltip = lrsk_government_variety_pack_backend.103.clergy.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_chivalry }
+		name = lrsk_government_variety_pack_backend.103.knights
+		custom_tooltip = lrsk_government_variety_pack_backend.103.knights.tooltip
 	}
 
 	after = {
