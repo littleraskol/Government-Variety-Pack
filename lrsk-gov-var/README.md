@@ -22,21 +22,24 @@ This mod only adds new things to the game, in new files. There's no possibility 
 5. Changes
 
 v9.1 (??/??/??) - New Job Scaling Effects
-Replacing "jobs per pop" in most instances.
+-Replaced "jobs per pop" in most instances.
 -Shroud Pockets provide Otherworld Guide jobs scaling with owner's "psionic achievement" (based on techs, ascension perks, and traditions).
 --They also account for the possibility of psionic machines.
 --Otherworld Guides get the modifiers to Shroud delve cost/cooldown that previously was a modifier from the origin.
--Knight Halls add +10/+20 Realm Cavalier jobs per "valor" tradition gained.
---These are Fortification, Supremacy, Enmity.
---Lacking a DLC that allows Fortification grants an army morale bonus on base civic and Knight Halls.
-...
--Changed icon for "Labor-Management Retreat" building (differentiate from new building using similar icon).
-...
+-Chivalry's Warrior Halls add +10/+20 Realm Cavalier jobs per "noble valor" tradition (Fortification, Supremacy, and Enmity) gained.
+-The Elected Clergy and Republicanism civics now have a building that provides their special jobs, with similar scaling logic to Chivalry.
+--Elected Clergy allows building "Ministerial Schools" that add Pastors (and add more as you obtain "social piety" traditions: Harmony, Archivism, and Domination); starts with one built on homeworld or starting arkship.
+--Republicanism allows building "Public Forums" that add Civil Society Leaders (and add more as you obtain "civic virtue" traditions: Aptitude, Statecraft, and Politics); starts with one built on homeworld or starting arkship.
+-Realm Cavaliers, Pastors, and Civil Society Leaders all have thematic variants for when they're built on certain special world designations.
+-Scaling effects that rely on DLC-added tradtions have alternate static modifier bonuses for those without the needed DLC.
+-Changed icon for "Labor-Management Retreat" building (to differentiate from new building using similar icon).
 -Changed Hedge Preacher icon (reversed to differentiate from Pastors)
 -Reworked Pastor job provision for contrast with Priests.
 --Only provides 2 unity.
 --Provides 1 stability.
 --Councilor effect is to provide -1% empire size from pops per level.
+-Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts.
+-Various typos fixes.
 
 v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
