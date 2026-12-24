@@ -37,7 +37,7 @@ v9.1 (??/??/??) - New Job Scaling Effects
 -Reworked Pastor job provision for contrast with Priests.
 --Only provides 2 unity.
 --Provides 1 stability.
---Councilor effect is to provide -1% empire size from pops per level.
+--Councilor effect is to provide +1% amenities from jobs per level.
 -Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts.
 -Various typos fixes.
 
