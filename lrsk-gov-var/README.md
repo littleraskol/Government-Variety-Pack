@@ -31,6 +31,12 @@ Replacing "jobs per pop" in most instances.
 --Lacking a DLC that allows Fortification grants an army morale bonus on base civic and Knight Halls.
 ...
 -Changed icon for "Labor-Management Retreat" building (differentiate from new building using similar icon).
+...
+-Changed Hedge Preacher icon (reversed to differentiate from Pastors)
+-Reworked Pastor job provision for contrast with Priests.
+--Only provides 2 unity.
+--Provides 1 stability.
+--Councilor effect is to provide -1% empire size from pops per level.
 
 v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
