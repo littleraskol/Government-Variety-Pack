@@ -966,7 +966,10 @@ event = {
 			any_country = { lrsk_has_bugged_civic = yes }
 			any_country = {
 				is_ai = no
-				NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+				NOR = {
+					has_country_flag = lrsk_gvp_scaling_warning_shown
+					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+				}
 				OR = {
 					has_civic = lrsk_gov_var_civic_republicanism
 					has_civic = lrsk_gov_var_civic_elected_clergy
@@ -1001,7 +1004,10 @@ event = {
 		every_country = {
 			limit = {
 				is_ai = no
-				NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+				NOR = {
+					has_country_flag = lrsk_gvp_scaling_warning_shown
+					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+				}
 				OR = {
 					has_civic = lrsk_gov_var_civic_republicanism
 					has_civic = lrsk_gov_var_civic_elected_clergy
@@ -1120,7 +1126,10 @@ country_event = {
 
 	trigger = {
 		is_ai = no
-		NOT = { has_country_flag = lrsk_gvp_scaling_warning_shown }
+		NOR = {
+			has_country_flag = lrsk_gvp_scaling_warning_shown
+			years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+		}
 		OR = {
 			has_civic = lrsk_gov_var_civic_republicanism
 			has_civic = lrsk_gov_var_civic_elected_clergy
