@@ -51,11 +51,22 @@ lrsk_gov_var_civic_elected_clergy = {
 		#}
 	}
 
-  modifier = {
-    job_lrsk_gov_var_job_pastor_per_pop = 0.025
-    pop_factions_produces_mult = 0.1
-	add_attunement_the_cradle_of_souls = @civic_attunement1
-  }
+	modifier = {
+		pop_factions_produces_mult = 0.1
+		add_attunement_the_cradle_of_souls = @civic_attunement1
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			has_grand_archive_dlc = no
+		}
+		modifier = {
+			tradition_cost_empire_size_mult = -0.2
+		}
+		show_if_trigger_false = no
+		show_trigger_if_false = no
+		show_trigger_if_true = no
+	}
 }
 
 #Ascetic Virtues (Not Materialist) - This culture's religious beliefs include strict dietary and exercise requirements which help the body as much as the mind. (+15 years to leader age, +10% pop growth rate)
@@ -168,12 +179,26 @@ lrsk_gov_var_civic_republicanism = {
 		}
 	}
 
-  modifier = {
-    leader_officials_cost_mult = -0.2
-	country_official_cap_add = 1
-    job_lrsk_gvp_job_civic_leader_per_pop = 0.02
-	add_attunement_the_cradle_of_souls = @civic_attunement1
-  }
+	modifier = {
+		leader_officials_cost_mult = -0.2
+		country_official_cap_add = 1
+		add_attunement_the_cradle_of_souls = @civic_attunement1
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			NOR = {
+				has_paragon_dlc = yes
+				has_federations_dlc = yes
+			}
+		}
+		modifier = {
+			official_exp_gain = 0.2
+		}
+		show_if_trigger_false = no
+		show_trigger_if_false = no
+		show_trigger_if_true = no
+	}
 }
 
 #Utilitarian Planning (Not Spiritualist) - The government is concerned with doing the greatest good for the greatest number by rational calculation of resource allocation. (-5% pop food requirements, -2.5% ship and building upkeep)
@@ -735,10 +760,25 @@ lrsk_gov_var_civic_chivalry = {
 		}
 	}
 
-  modifier = {
-    commander_exp_gain = 0.2
-    commander_initial_skill = 1
-  }
+	modifier = {
+		commander_exp_gain = 0.2
+		commander_initial_skill = 1
+	}
+	
+	triggered_country_modifier = {
+		potential = {
+			NOR = {
+				has_apocalypse_dlc = yes
+				has_overlord_dlc = yes
+			}
+		}
+		modifier = {
+			army_morale = 0.1
+		}
+		show_if_trigger_false = no
+		show_trigger_if_false = no
+		show_trigger_if_true = no
+	}
 }
 
 #Lifelong Learning (Democratic or Pacifist) - This society values public education so strongly that opportunities for it are made available throughout citizens' lives. (+1 governor and scientist skill levels, +20% leader experience gain)

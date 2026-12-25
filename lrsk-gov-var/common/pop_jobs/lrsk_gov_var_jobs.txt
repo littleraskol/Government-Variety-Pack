@@ -537,6 +537,24 @@ lrsk_gov_var_job_knight = {
 			condition_string = SPECIALIST_JOB_TRIGGER
 			building_icon = lrsk_gov_var_bldg_hall_of_honor
 		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = penal_colony
+			}
+			name = lrsk_gvp_job_prison_knight
+			desc = job_lrsk_gvp_job_prison_knight_desc
+			weight = 5
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = slave_colony
+			}
+			name = lrsk_gvp_job_thrall_knight
+			desc = job_lrsk_gvp_job_thrall_knight_desc
+			weight = 5
+		}
 	}
 	#clothes_texture_index = 4
 
@@ -723,7 +741,16 @@ lrsk_gov_var_job_pastor = {
 	swappable_data = {
 		default = {
 			condition_string = SPECIALIST_JOB_TRIGGER
-			building_icon = building_temple
+			building_icon = lrsk_gvp_bldg_ec_conclave_1
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = penal_colony
+			}
+			name = lrsk_gvp_job_prison_pastor
+			desc = job_lrsk_gvp_job_prison_pastor_desc
+			weight = 5
 		}
 	}
 	#clothes_texture_index = 3
@@ -740,33 +767,27 @@ lrsk_gov_var_job_pastor = {
 	resources = {
 		category = planet_bureaucrats
 		produces = {
-			unity = 5
+			unity = 2
 		}
 		upkeep = {
 			consumer_goods = 1
 		}
 	}
 
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		planet_amenities_add = 500
-		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	planet_modifier = {
+		planet_stability_add = 1
 	}
 	
 	triggered_planet_modifier = {
 		potential = {
 			has_councilor = { COUNCILOR = "lrsk_gvp_elected_clergy_councilor" }
 		}
-		planet_amenities_add = 25
+		pop_job_amenities_mult = 0.01
 		mult = value:councilor_level|TYPE|lrsk_gvp_elected_clergy_councilor|
 	}
 
 	weight = {
 		weight = @lrsk_pastor_job_weight
-		#mult = value:job_weights_modifier|JOB|lrsk_gov_var_job_pastor|RESOURCE|unity|
-		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
 		modifier = {
 			factor = 0.2
 			has_citizenship_rights = no
@@ -835,42 +856,19 @@ lrsk_gov_var_job_otherworld_guide = {
 		category = planet_telepaths
 		produces = {
 			trigger = {
-				exists = owner
-				owner = { has_origin = lrsk_gov_var_origin_shroud_touched }
+				owner? = { has_origin = lrsk_gov_var_origin_shroud_touched }
 			}
 			unity = 1
 		}
 		produces = {
 			trigger = {
-				exists = owner
-				owner = { has_adopted_psionic_tradition = yes }
+				owner? = { has_adopted_psionic_tradition = yes }
 			}
 			unity = 1
 		}
 		produces = {
 			trigger = {
-				exists = owner
-				owner = {
-					has_origin = lrsk_gov_var_origin_shroud_touched
-					has_adopted_psionic_tradition = yes
-				}
-			}
-			unity = 1
-		}
-		produces = {
-			trigger = {
-				exists = owner
-				owner = { lrsk_gvp_has_full_psi_conditions = yes }
-			}
-			unity = 1
-		}
-		produces = {
-			trigger = {
-				exists = owner
-				owner = {
-					has_origin = lrsk_gov_var_origin_shroud_touched
-					lrsk_gvp_has_full_psi_conditions = yes
-				}
+				owner? = { lrsk_gvp_has_full_psi_conditions = yes }
 			}
 			unity = 1
 		}
@@ -887,8 +885,7 @@ lrsk_gov_var_job_otherworld_guide = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = { has_origin = lrsk_gov_var_origin_shroud_touched }
+			owner? = { has_origin = lrsk_gov_var_origin_shroud_touched }
 		}
 		planet_amenities_add = 100
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
@@ -896,8 +893,7 @@ lrsk_gov_var_job_otherworld_guide = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_origin = lrsk_gov_var_origin_shroud_touched
 				has_adopted_psionic_tradition = yes
 			}
@@ -908,8 +904,7 @@ lrsk_gov_var_job_otherworld_guide = {
 
 	triggered_planet_modifier = {
 		potential = {
-			exists = owner
-			owner = {
+			owner? = {
 				has_origin = lrsk_gov_var_origin_shroud_touched
 				lrsk_gvp_has_full_psi_conditions = yes
 			}
@@ -918,34 +913,22 @@ lrsk_gov_var_job_otherworld_guide = {
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 	}
 
-	triggered_planet_modifier = {
+	triggered_country_modifier = {
 		potential = {
-			exists = owner
-			owner = { has_origin = lrsk_gov_var_origin_shroud_touched }
+			has_shroud_dlc = no
 		}
-		planet_stability_add = 1
+		modifier = {
+			shroud_delve_cost = -0.02
+		}
 	}
 
-	triggered_planet_modifier = {
+	triggered_country_modifier = {
 		potential = {
-			exists = owner
-			owner = {
-				has_origin = lrsk_gov_var_origin_shroud_touched
-				has_adopted_psionic_tradition = yes
-			}
+			has_shroud_dlc = yes
 		}
-		planet_stability_add = 1
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			exists = owner
-			owner = {
-				has_origin = lrsk_gov_var_origin_shroud_touched
-				lrsk_gvp_has_full_psi_conditions = yes
-			}
+		modifier = {
+			shroud_delve_cooldown = -0.02
 		}
-		planet_stability_add = 1
 	}
 
 	weight = {
@@ -1237,7 +1220,16 @@ lrsk_gvp_job_civic_leader = {
 	swappable_data = {
 		default = {
 			condition_string = SPECIALIST_JOB_TRIGGER
-			building_icon = building_capital
+			building_icon = lrsk_gvp_bldg_public_forum_1
+		}
+		swap_type = {
+			trigger = {
+				exists = owner
+				has_modifier = resort_colony
+			}
+			name = lrsk_gvp_resort_civic_leader
+			desc = job_lrsk_gvp_resort_civic_leader_desc
+			weight = 5
 		}
 	}
 	#clothes_texture_index = 3
@@ -1253,10 +1245,21 @@ lrsk_gvp_job_civic_leader = {
 	
 	triggered_planet_modifier = {
 		potential = {
-			always = yes
+			is_capital = no
 		}
 		modifier = {
-			planet_stability_add = 1
+			planet_decision_enact_speed_mult = 0.03
+			planetary_ascension_cost_mult = -0.03
+		}
+	}
+	
+	triggered_country_modifier = {
+		potential = {
+			is_capital = yes
+		}
+		modifier = {
+			council_agenda_progress_speed = 0.03
+			council_agenda_early_activation_cost_mult = -0.03
 		}
 	}
 
@@ -1264,17 +1267,18 @@ lrsk_gvp_job_civic_leader = {
 		potential = {
 			always = yes
 		}
-		planet_amenities_add = 200
+		planet_amenities_add = 50
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 	}
 
 	resources = {
 		category = planet_bureaucrats
 		produces = {
-			unity = 3
+			unity = 2
 		}
 		upkeep = {
-			consumer_goods = 2
+			consumer_goods = 1
+			trade = 1
 		}
 	}
 
@@ -1299,16 +1303,6 @@ lrsk_gvp_job_civic_leader = {
 	}
 	
 	inline_script = "jobs/automodding_priority_unity"
-
-	#promotion = {
-	#	time = @standard_promotion_time
-	#	effect = {
-	#		pop_amount_change_category = {
-	#			CATEGORY = specialist
-	#			AMOUNT = local_pop_amount
-	#		}
-	#	}
-	#}
 }
 
 ## Ruler Jobs

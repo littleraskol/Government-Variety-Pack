@@ -76,6 +76,18 @@ country_event = {
 			capital_scope = { add_building = lrsk_gov_var_bldg_hall_of_honor }
 		}
 
+		# Elected Clergy - Start w/ Divinity School
+		IF = {
+			limit = { has_valid_civic= lrsk_gov_var_civic_elected_clergy }
+			capital_scope = { add_building = lrsk_gvp_bldg_divinity_school }
+		}
+
+		# Republicanism - Start w/ Public Forum
+		IF = {
+			limit = { has_valid_civic= lrsk_gov_var_civic_republicanism }
+			capital_scope = { add_building = lrsk_gvp_bldg_public_forum }
+		}
+
 		## Escape routes for possible boxed-in starts
 
 		# Find escape routes for human players first
@@ -952,6 +964,19 @@ event = {
 		OR = {
 			any_country = { lrsk_has_gvp_possible_invalidated_civic = yes }
 			any_country = { lrsk_has_bugged_civic = yes }
+			any_country = {
+				is_ai = no
+				NOR = {
+					has_country_flag = lrsk_gvp_scaling_warning_shown
+					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+				}
+				OR = {
+					has_civic = lrsk_gov_var_civic_republicanism
+					has_civic = lrsk_gov_var_civic_elected_clergy
+					has_civic = lrsk_gov_var_civic_chivalry
+					has_origin = lrsk_gov_var_origin_shroud_touched
+				}
+			}
 		}
 	}
 
@@ -972,6 +997,25 @@ event = {
 				lrsk_has_bugged_civic = yes
 			}
 			country_event = { id = lrsk_government_variety_pack_backend.2004 days = 3 }
+		}
+		
+		# Explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
+		# Eventually delete this
+		every_country = {
+			limit = {
+				is_ai = no
+				NOR = {
+					has_country_flag = lrsk_gvp_scaling_warning_shown
+					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+				}
+				OR = {
+					has_civic = lrsk_gov_var_civic_republicanism
+					has_civic = lrsk_gov_var_civic_elected_clergy
+					has_civic = lrsk_gov_var_civic_chivalry
+					has_origin = lrsk_gov_var_origin_shroud_touched
+				}
+			}
+			country_event = { id = lrsk_government_variety_pack_backend.103 days = 3 }
 		}
 	}
 }
@@ -1069,6 +1113,55 @@ country_event = {
 		}
 	}
 	
+}
+
+# Explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
+country_event = {
+	id = lrsk_government_variety_pack_backend.103
+	title = lrsk_government_variety_pack_backend.103.name
+	desc = lrsk_government_variety_pack_backend.103.desc
+	picture = GFX_evt_lrsk_gvp_explain_scaling_changes
+	is_triggered_only = yes
+	location = this.capital_scope
+
+	trigger = {
+		is_ai = no
+		NOR = {
+			has_country_flag = lrsk_gvp_scaling_warning_shown
+			years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+		}
+		OR = {
+			has_civic = lrsk_gov_var_civic_republicanism
+			has_civic = lrsk_gov_var_civic_elected_clergy
+			has_civic = lrsk_gov_var_civic_chivalry
+			has_origin = lrsk_gov_var_origin_shroud_touched
+		}
+	}
+
+	option = {
+		trigger = { has_origin = lrsk_gov_var_origin_shroud_touched }
+		name = lrsk_government_variety_pack_backend.103.shroud
+		custom_tooltip = lrsk_government_variety_pack_backend.103.shroud.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_republicanism }
+		name = lrsk_government_variety_pack_backend.103.repub
+		custom_tooltip = lrsk_government_variety_pack_backend.103.repub.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_elected_clergy }
+		name = lrsk_government_variety_pack_backend.103.clergy
+		custom_tooltip = lrsk_government_variety_pack_backend.103.clergy.tooltip
+	}
+	option = {
+		trigger = { has_civic = lrsk_gov_var_civic_chivalry }
+		name = lrsk_government_variety_pack_backend.103.knights
+		custom_tooltip = lrsk_government_variety_pack_backend.103.knights.tooltip
+	}
+
+	after = {
+		set_country_flag = lrsk_gvp_scaling_warning_shown
+	}
 }
 
 ## Civic Cleanup Tasks
