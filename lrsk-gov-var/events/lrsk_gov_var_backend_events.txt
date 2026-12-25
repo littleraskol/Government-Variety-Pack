@@ -1121,17 +1121,17 @@ country_event = {
 	immediate = {
 		# Calculate factors
 		
-		set_variable = { which = lrsk_num_rj_applicable_planets value = 0 }
+		set_variable = { which = lrsk_rj_applicable_planets_factor value = 0 }
 		every_owned_colony = {
 			limit = {
 				is_capital = no
 				pop_amount > 200
 				NOT = { has_building = building_colony_shelter }
 			}
-			root = { change_variable = { which = lrsk_num_rj_applicable_planets value = 1 } }
+			root = { change_variable = { which = lrsk_rj_applicable_planets_factor value = 1 } }
 		}
 
-		set_variable = { which = lrsk_num_rj_empire_eg_delegates value = 0 }	# this will be each free group's size/100, min 1
+		set_variable = { which = lrsk_rj_empire_eg_delegates_factor value = 0 }	# this will be each free group's size/100, min 1
 		every_owned_pop_group = {
 			limit = {
 				is_enslaved = no
@@ -1148,29 +1148,38 @@ country_event = {
 
 			WHILE = { limit = { check_variable = { which = lrsk_rj_popgroup_popcount value > 0 } }
 				subtract_variable = { which = lrsk_rj_popgroup_popcount value = lrsk_rj_popcount_per_delegate }
-				root = { change_variable = { which = lrsk_num_rj_empire_eg_delegates value = 1 } }
+				root = { change_variable = { which = lrsk_rj_empire_eg_delegates_factor value = 1 } }
 			}
 		}
 
-		set_variable = { which = lrsk_ruler_level value = 0 }
-		set_variable = { which = lrsk_ruler_level_factor value = 1 }
+		# Various things are impacted by ruler level
+		set_variable = { which = lrsk_ruler_level_count value = 0 }
 		export_trigger_value_to_variable = {
 			trigger = get_councilor_level
 			parameters = {
 				type = councilor_ruler_imperial
 			}
-			variable = lrsk_ruler_level
+			variable = lrsk_ruler_level_count
 		}
-		# The idea is that every ruler level reduces the cost of something by 10%
+		set_variable = { which = lrsk_ruler_level_factor value = 1 }
+		set_variable = { which = lrsk_ruler_level_bonus_factor value = 0.1 }
+		
+		# Every ruler level reduces the cost of something by 10% (or increases a bonus by 10%)
 		WHILE = {
 			limit = {
-				check_variable = { which = lrsk_ruler_level value > 1 }
+				check_variable = { which = lrsk_ruler_level_count value > 1 }
 				check_variable = { which = lrsk_ruler_level_factor value > 0.1 }
 			}
 			
+			subtract_variable = { which = lrsk_ruler_level_count value = 1 }
 			subtract_variable = { which = lrsk_ruler_level_factor value = 0.1 }
-			subtract_variable = { which = lrsk_ruler_level value = 1 }
+			change_variable = { which = lrsk_ruler_level_bonus_factor value = 0.1 }
 		}
+
+		# These factors are themselves reduced by ruler level
+		multiply_variable = { which = lrsk_rj_applicable_planets_factor value = lrsk_ruler_level_factor }
+		multiply_variable = { which = lrsk_rj_empire_eg_delegates_factor value = lrsk_ruler_level_factor }
+
 	}
 
 	option = {
@@ -1179,16 +1188,18 @@ country_event = {
 		
 		add_monthly_resource_mult = {
 			resource = influence
-			value = 50
-			min = 125
-			max = 300
+			value = 25
+			min = 25
+			max = 150
+			mult = lrsk_ruler_level_bonus_factor
 		}
 		
 		add_monthly_resource_mult = {
 			resource = unity
 			value = 5
-			min = 200
-			max = 1000
+			min = 100
+			max = 500
+			mult = lrsk_ruler_level_bonus_factor
 		}
 	}
 	
@@ -1208,13 +1219,13 @@ country_event = {
 			resource_stockpile_compare = {
 				resource = consumer_goods
 				value > 300
-				mult = lrsk_num_rj_applicable_planets
+				mult = lrsk_rj_applicable_planets_factor
 			}
 		}
 
 		add_resource = {
 			consumer_goods = -300
-			mult = lrsk_num_rj_applicable_planets
+			mult = lrsk_rj_applicable_planets_factor
 		}
 
 		hidden_effect = {
@@ -1257,15 +1268,15 @@ country_event = {
 
 		allow = {
 			resource_stockpile_compare = {
-				resource = energy
+				resource = trade
 				value > 20
-				mult = lrsk_num_rj_empire_eg_delegates
+				mult = lrsk_rj_empire_eg_delegates_factor
 			}
 		}
 
 		add_resource = {
-			energy = -20
-			mult = lrsk_num_rj_empire_eg_delegates
+			trade = -20
+			mult = lrsk_rj_empire_eg_delegates_factor
 		}
 
 		hidden_effect = {
@@ -1295,12 +1306,12 @@ country_event = {
 		allow = {
 			resource_stockpile_compare = {
 				resource = influence
-				value >= 200
+				value >= 300
 				mult = lrsk_ruler_level_factor
 			}
 		}
 		add_resource = {
-			influence = -200 
+			influence = -300 
 			mult = lrsk_ruler_level_factor
 		}
 
@@ -1355,13 +1366,13 @@ country_event = {
 		allow = {
 			resource_stockpile_compare = {
 				resource = influence
-				value >= 300
+				value >= 150
 				mult = lrsk_ruler_level_factor
 			}
 		}
 
 		add_resource = {
-			influence = -300
+			influence = -150
 			mult = lrsk_ruler_level_factor
 		}
 
@@ -1370,7 +1381,7 @@ country_event = {
 		}
 	}
 
-	#TBD: Option like the previous, but it is half cost and only for rulers with Reformer.
+	#TBD: Option like the previous, but free with Reformer.
 	option = {
 		name = lrsk_government_variety_pack_backend.1002.f
 		custom_tooltip = lrsk_government_variety_pack_backend.1002.f.tooltip
@@ -1380,19 +1391,6 @@ country_event = {
 			has_trait = leader_trait_reformer_2
 			has_trait = leader_trait_reformer_3
 		} } }
-
-		allow = {
-			resource_stockpile_compare = {
-				resource = influence
-				value >= 150				
-				mult = lrsk_ruler_level_factor
-			}
-		}
-
-		add_resource = {
-			influence = -150
-			mult = lrsk_ruler_level_factor
-		}
 
 		hidden_effect = {
 			reset_policy_cooldowns = yes
