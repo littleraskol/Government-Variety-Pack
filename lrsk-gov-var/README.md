@@ -33,13 +33,13 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 -Realm Cavaliers, Pastors, and Civil Society Leaders all have thematic variants for when they're built on certain special world designations.
 -Scaling effects that rely on DLC-added tradtions have alternate static modifier bonuses for those without the needed DLC.
 -Changed icon for "Labor-Management Retreat" building (to differentiate from new building using similar icon).
--Changed Hedge Preacher icon (reversed to differentiate from Pastors)
+-Changed Hedge Preacher icon (reversed to differentiate from Pastors).
 -Reworked Pastor job provision for contrast with Priests.
 --Only provides 2 unity.
 --Provides 1 stability.
 --Councilor effect is to provide +1% amenities from jobs per level.
 -Academy State and Scholastic Commonwealth governments now require either Technocracy or Civil Education, rather than just the former.
--Institutionalized Collectivism is incompatible with Shared Burdens (this should always have been the case, but seems to be a long-standing oversight.)
+-Institutionalized Collectivism is incompatible with Shared Burdens (this should always have been the case, but seems to be a long-standing oversight).
 -Royal Justice edict changes:
 --More costs are reduced by ruler level.
 --Bonuses from "default" option scale with ruler level.
@@ -47,7 +47,7 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 --Updated localization text.
 --Tweaked costs and benefits.
 -Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts.
--Various typos fixes.
+-Various typos fixed.
 
 v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
 -Found out I still have things checking for "unemployment," will now check for civilian status instead (generally).
