@@ -2505,10 +2505,15 @@ l_polish:
  job_lrsk_gvp_job_civic_leader:0 "Civil Society Leader"
  job_lrsk_gvp_job_civic_leader_plural:0 "$job_lrsk_gvp_job_civic_leader$s"
  job_lrsk_gvp_job_civic_leader_desc:0 "Local notables involved in reform political movements, voluntary organizations, lobbying, charitable efforts, and neighborhood services."
- job_lrsk_gvp_job_civic_leader_effect_desc:1 "£job_lrsk_gvp_job_civic_leader£ $job_lrsk_gvp_job_civic_leader_plural$ turn $r_consumer_goods$ and $r_trade$ into $r_unity$ and $r_amenities$. Additionally:\n- On the capital world, they increase §Y$MOD_COUNCIL_AGENDA_PROGRESS_SPEED$§! and decrease §Y$mod_council_agenda_early_activation_cost_mult$§!.\n- On other colonies, they increase §Y$MOD_PLANET_DECISION_ENACT_SPEED_MULT$§! and decrease §Y$MOD_PLANETARY_ASCENSION_COST_MULT$§!."
+ LRSK_GVP_CSL_CAP_COMMON:0 "increases §Y$MOD_COUNCIL_AGENDA_PROGRESS_SPEED$§! and decreases §Y$mod_council_agenda_early_activation_cost_mult$§!."
+ LRSK_GVP_CSL_NONCAP_COMMON:0 "increases §Y$MOD_PLANET_DECISION_ENACT_SPEED_MULT$§! and decreases §Y$MOD_PLANETARY_ASCENSION_COST_MULT$§!."
+ job_lrsk_gvp_job_civic_leader_effect_desc:1 "£job_lrsk_gvp_job_civic_leader£ $job_lrsk_gvp_job_civic_leader_plural$ turn $r_consumer_goods$ and $r_trade$ into $r_unity$ and $r_amenities$. Additionally:\n- On the capital world, $LRSK_GVP_CSL_CAP_COMMON$\n- On other colonies, $LRSK_GVP_CSL_NONCAP_COMMON$"
  mod_job_lrsk_gvp_job_civic_leader_add:0 "[lrsk_gvp_job_civic_leader.GetName] Jobs"
  mod_job_lrsk_gvp_job_civic_leader_per_pop:0 "§G+1§! [lrsk_gvp_job_civic_leader.GetName] Job per $VALUE$ §YPop§!"
  mod_job_lrsk_gvp_job_civic_leader_per_pop_short:0 "\n\n§G+1§! £mod_job_lrsk_gvp_job_civic_leader_add£ per $VALUE$ £pop£"
+ LRSK_GVP_CSL_TRIGGERED_DESC_COMMON:0 "£job_lrsk_gvp_job_civic_leader£ §Y[lrsk_gvp_job_civic_leader.GetName]§! Job effect:"
+ lrsk_gvp_csl_non_cap_effects: "$LRSK_GVP_CSL_TRIGGERED_DESC_COMMON$ $LRSK_GVP_CSL_NONCAP_COMMON$"
+ lrsk_gvp_csl_cap_effects: "$LRSK_GVP_CSL_TRIGGERED_DESC_COMMON$ $LRSK_GVP_CSL_CAP_COMMON$"
  
  # Relaxation Advocate (swap for Resort World)
  lrsk_gvp_resort_civic_leader:0 "$job_lrsk_gvp_resort_civic_leader$"
