@@ -51,7 +51,7 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 --More costs are reduced by ruler level.
 --Bonuses from "default" option scale with ruler level.
 --"Estates General" option has a 50 year cooldown.
---Resetting policy cooldowns is free for Reformer rulers.
+--Resetting policy cooldowns is free for Reformer rulers, costs unity that scales with # of years passed otherwise.
 --Updated localization text.
 --Tweaked costs and benefits.
 --Ennoblement option is more transparent about requirements.

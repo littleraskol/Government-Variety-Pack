@@ -1187,6 +1187,7 @@ country_event = {
 	immediate = {
 		# Calculate factors
 		
+		# Planets that can have new aristos drawn from them
 		set_variable = { which = lrsk_rj_applicable_planets_factor value = 0 }
 		every_owned_colony = {
 			limit = {
@@ -1197,6 +1198,7 @@ country_event = {
 			root = { change_variable = { which = lrsk_rj_applicable_planets_factor value = 1 } }
 		}
 
+		# EG delegates (for cost of option)
 		set_variable = { which = lrsk_rj_empire_eg_delegates_factor value = 0 }	# this will be each free group's size/100, min 1
 		every_owned_pop_group = {
 			limit = {
@@ -1219,6 +1221,16 @@ country_event = {
 				root = { change_variable = { which = lrsk_rj_empire_eg_delegates_factor value = 1 } }
 			}
 		}
+
+		# Unity cost of law reform: 200 + (5 * years_passed)
+		set_variable = { which = lrsk_rj_reform_cost value = 0 }
+		export_trigger_value_to_variable = {
+			trigger = years_passed
+			variable = lrsk_rj_reform_cost
+		}
+		multiply_variable = { which = lrsk_rj_reform_cost value = 5 }
+		change_variable = { which = lrsk_rj_reform_cost value = 200 }
+
 
 		# Various things are impacted by ruler level
 		set_variable = { which = lrsk_ruler_level_count value = 0 }
@@ -1247,7 +1259,6 @@ country_event = {
 		# These factors are themselves reduced by ruler level
 		multiply_variable = { which = lrsk_rj_applicable_planets_factor value = lrsk_ruler_level_factor }
 		multiply_variable = { which = lrsk_rj_empire_eg_delegates_factor value = lrsk_ruler_level_factor }
-
 	}
 
 	option = {
@@ -1441,14 +1452,14 @@ country_event = {
 
 		allow = {
 			resource_stockpile_compare = {
-				resource = influence
-				value >= 150
+				resource = unity
+				value >= lrsk_rj_reform_cost
 				mult = lrsk_ruler_level_factor
 			}
 		}
 
 		add_resource = {
-			influence = -150
+			unity = lrsk_rj_reform_cost
 			mult = lrsk_ruler_level_factor
 		}
 
