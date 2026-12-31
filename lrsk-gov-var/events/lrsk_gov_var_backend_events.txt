@@ -1199,13 +1199,20 @@ carrier_event = {
 }
 
 # Royal Absolutism: Special effects
-# TBD: Make a diplomatic or "paragon leader" framed event? 
 country_event = {
 	id = lrsk_government_variety_pack_backend.1002
 	title = lrsk_government_variety_pack_backend.1002.name
 	desc = lrsk_government_variety_pack_backend.1002.desc
-	picture = GFX_evt_arguing_senate
 	is_triggered_only = yes
+
+	diplomatic = yes
+	picture_event_data = {
+		portrait =  root.ruler
+		planet_background = root.capital_scope
+		graphical_culture = root
+		city_level = root.capital_scope
+		room = root.ruler
+	}
 
 	trigger = {
 		has_valid_civic = lrsk_gov_var_civic_royal_absolutism
@@ -1489,85 +1496,6 @@ country_event = {
 			reset_policy_cooldowns = yes
 		}
 	}
-
-	#option = {
-	#	name = lrsk_government_variety_pack_backend.1002.h
-	#	custom_tooltip = lrsk_government_variety_pack_backend.1002.h.tooltip
-	#
-	#	trigger = { ruler = { NOR = {
-	#		has_trait = leader_trait_reformer
-	#		has_trait = leader_trait_reformer_2
-	#		has_trait = leader_trait_reformer_3
-	#	} } }
-	#
-	#	allow = {
-	#		resource_stockpile_compare = {
-	#			resource = influence
-	#			value > 750
-	#			mult = lrsk_ruler_level_factor
-	#		}
-	#		resource_stockpile_compare = {
-	#			resource = unity
-	#			value > 750
-	#			mult = lrsk_ruler_level_factor
-	#		}
-	#	}
-	#
-	#	add_resource = {
-	#		influence = -750
-	#		mult = lrsk_ruler_level_factor
-	#	}
-	#
-	#	add_resource = {
-	#		unity = -750
-	#		mult = lrsk_ruler_level_factor
-	#	}
-	#
-	#	hidden_effect = {
-	#		reset_policy_cooldowns = yes
-	#		set_government_cooldown = no
-	#	}
-	#}
-	#
-	##TBD: Option like the previous, but it is 2/3 cost and only for rulers with Reformer.
-	#option = {
-	#	name = lrsk_government_variety_pack_backend.1002.h
-	#	custom_tooltip = lrsk_government_variety_pack_backend.1002.h.tooltip
-	#
-	#	trigger = { ruler = { OR = {
-	#		has_trait = leader_trait_reformer
-	#		has_trait = leader_trait_reformer_2
-	#		has_trait = leader_trait_reformer_3
-	#	} } }
-	#
-	#	allow = {
-	#		resource_stockpile_compare = {
-	#			resource = influence
-	#			value > 500
-	#			mult = lrsk_ruler_level_factor
-	#		}
-	#		resource_stockpile_compare = {
-	#			resource = unity
-	#			value > 500
-	#			mult = lrsk_ruler_level_factor
-	#		}
-	#	}
-	#
-	#	add_resource = {
-	#		influence = -500
-	#		mult = lrsk_ruler_level_factor
-	#	}
-	#
-	#	add_resource = {
-	#		unity = -500
-	#		mult = lrsk_ruler_level_factor
-	#	}
-	#
-	#	hidden_effect = {
-	#		reset_policy_cooldowns = yes
-	#		set_government_cooldown = no
-	#	}
-	#}
 }
 
 #Royal Absolutism Councilor: Monthly event that feeds exp to an heir, if an heir exists.

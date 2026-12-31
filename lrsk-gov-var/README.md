@@ -53,6 +53,7 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 --Resetting policy cooldowns is free for Reformer rulers.
 --Updated localization text.
 --Tweaked costs and benefits.
+--Event is now "diplomatic" style, showing your ruler in the capital.
 -Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts and use standard costs/timing.
 -Various typos fixed.
 
