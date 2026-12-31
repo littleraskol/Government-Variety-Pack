@@ -53,7 +53,7 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 --Resetting policy cooldowns is free for Reformer rulers.
 --Updated localization text.
 --Tweaked costs and benefits.
--Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts.
+-Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts and use standard costs/timing.
 -Various typos fixed.
 
 v9.0.1 (12/01/26) - Post-4.6 Changes/Fixes
