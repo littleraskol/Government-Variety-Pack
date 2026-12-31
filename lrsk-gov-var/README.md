@@ -35,9 +35,14 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 -Changed icon for "Labor-Management Retreat" building (to differentiate from new building using similar icon).
 -Changed Hedge Preacher icon (reversed to differentiate from Pastors).
 -Reworked Pastor job provision for contrast with Priests.
---Only provides 2 unity.
+--Only provides 2 unity (from 5).
 --Provides 1 stability.
 --Councilor effect is to provide +1% amenities from jobs per level.
+-Reworked Civil Society Leader job:
+--Only provides 2 unity and 50 amenities (from 3 and 200).
+--Upkeep is 1 consumer goods and 1 trade (from 2 consumer goods).
+--Effect on capital: increased council agenda speed and reduced council agenda early launch cost.
+--Effect on non-capital colonies: increased planet decision enactment speed and reduced planetary ascension cost. 
 -Academy State and Scholastic Commonwealth governments now require either Technocracy or Civil Education, rather than just the former.
 -Institutionalized Collectivism is incompatible with Shared Burdens (this should always have been the case, but seems to be a long-standing oversight).
 -Royal Justice edict changes:
