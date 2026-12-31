@@ -968,7 +968,7 @@ event = {
 				is_ai = no
 				NOR = {
 					has_country_flag = lrsk_gvp_scaling_warning_shown
-					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
+					years_passed < 1	# should suppress this on new game only (w/ a "load before year 1" edge case)
 				}
 				OR = {
 					has_civic = lrsk_gov_var_civic_republicanism
