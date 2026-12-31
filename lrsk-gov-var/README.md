@@ -30,7 +30,6 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 -The Elected Clergy and Republicanism civics now have a building that provides their special jobs, with similar scaling logic to Chivalry.
 --Elected Clergy allows building "Ministerial Schools" that add Pastors (and add more as you obtain "social piety" traditions: Harmony, Archivism, and Domination); starts with one built on homeworld or starting arkship.
 --Republicanism allows building "Public Forums" that add Civil Society Leaders (and add more as you obtain "civic virtue" traditions: Aptitude, Statecraft, and Politics); starts with one built on homeworld or starting arkship.
--Realm Cavaliers, Pastors, and Civil Society Leaders all have thematic variants for when they're built on certain special world designations.
 -Scaling effects that rely on DLC-added tradtions have alternate static modifier bonuses for those without the needed DLC.
 -Changed icon for "Labor-Management Retreat" building (to differentiate from new building using similar icon).
 -Changed Hedge Preacher icon (reversed to differentiate from Pastors).
@@ -42,7 +41,10 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 --Only provides 2 unity and 50 amenities (from 3 and 200).
 --Upkeep is 1 consumer goods and 1 trade (from 2 consumer goods).
 --Effect on capital: increased council agenda speed and reduced council agenda early launch cost.
---Effect on non-capital colonies: increased planet decision enactment speed and reduced planetary ascension cost. 
+--Effect on non-capital colonies: increased planet decision enactment speed and reduced planetary ascension cost.
+-Reworked Realm Cavalier job for contrast with Soldiers/Enforcers:
+--Now provides -10 crime, +0.25 stability, and 1.5 defense armies (from -5, +1, and 1).
+-Realm Cavaliers, Pastors, and Civil Society Leaders all have thematic variants for when they're built on certain special world designations.
 -Academy State and Scholastic Commonwealth governments now require either Technocracy or Civil Education, rather than just the former.
 -Institutionalized Collectivism is incompatible with Shared Burdens (this should always have been the case, but seems to be a long-standing oversight).
 -Royal Justice edict changes:
