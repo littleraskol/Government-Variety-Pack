@@ -964,19 +964,7 @@ event = {
 		OR = {
 			any_country = { lrsk_has_gvp_possible_invalidated_civic = yes }
 			any_country = { lrsk_has_bugged_civic = yes }
-			any_country = {
-				is_ai = no
-				NOR = {
-					has_country_flag = lrsk_gvp_scaling_warning_shown
-					years_passed < 1	# should suppress this on new game only (w/ a "load before year 1" edge case)
-				}
-				OR = {
-					has_civic = lrsk_gov_var_civic_republicanism
-					has_civic = lrsk_gov_var_civic_elected_clergy
-					has_civic = lrsk_gov_var_civic_chivalry
-					has_origin = lrsk_gov_var_origin_shroud_touched
-				}
-			}
+			any_country = { lrsk_show_scaling_101 = yes }
 		}
 	}
 
@@ -1002,19 +990,7 @@ event = {
 		# Explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
 		# Eventually delete this
 		every_country = {
-			limit = {
-				is_ai = no
-				NOR = {
-					has_country_flag = lrsk_gvp_scaling_warning_shown
-					years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
-				}
-				OR = {
-					has_civic = lrsk_gov_var_civic_republicanism
-					has_civic = lrsk_gov_var_civic_elected_clergy
-					has_civic = lrsk_gov_var_civic_chivalry
-					has_origin = lrsk_gov_var_origin_shroud_touched
-				}
-			}
+			limit = { lrsk_show_scaling_101 = yes }
 			country_event = { id = lrsk_government_variety_pack_backend.103 days = 3 }
 		}
 	}
@@ -1125,17 +1101,7 @@ country_event = {
 	location = this.capital_scope
 
 	trigger = {
-		is_ai = no
-		NOR = {
-			has_country_flag = lrsk_gvp_scaling_warning_shown
-			years_passed > 0	# should suppress this on new game only (w/ a "load before year 1" edge case)
-		}
-		OR = {
-			has_civic = lrsk_gov_var_civic_republicanism
-			has_civic = lrsk_gov_var_civic_elected_clergy
-			has_civic = lrsk_gov_var_civic_chivalry
-			has_origin = lrsk_gov_var_origin_shroud_touched
-		}
+		lrsk_show_scaling_101 = yes
 	}
 
 	option = {

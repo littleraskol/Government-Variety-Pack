@@ -727,3 +727,18 @@ lrsk_has_bugged_civic = {
 		#has_civic = lrsk_gov_var_civic_colonial_fiefs
 	}
 }
+
+# When to explain changes to Shroud Touched, Republicanism, Elected Clergy, and Chivalry
+lrsk_show_scaling_101 = {
+	is_ai = no
+	NOR = {
+		has_country_flag = lrsk_gvp_scaling_warning_shown
+		years_passed < 1	# should suppress this on new game only (w/ a "load before year 1" edge case)
+	}
+	OR = {
+		has_civic = lrsk_gov_var_civic_republicanism
+		has_civic = lrsk_gov_var_civic_elected_clergy
+		has_civic = lrsk_gov_var_civic_chivalry
+		has_origin = lrsk_gov_var_origin_shroud_touched
+	}
+}
