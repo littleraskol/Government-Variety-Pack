@@ -1242,9 +1242,11 @@ country_event = {
 
 			set_variable = { which = lrsk_rj_popgroup_popcount value = trigger:pop_group_size }
 
-			# Civilians get half as many
-			IF = { limit = { is_pop_category = civilian } set_variable = { which = lrsk_rj_popcount_per_delegate value = 200 } }
-			ELSE = { set_variable = { which = lrsk_rj_popcount_per_delegate value = 100 } }
+			# Higher strata pops count for more & thus get more
+			IF = { limit = { is_pop_category = ruler } set_variable = { which = lrsk_rj_popcount_per_delegate value = 100 } }
+			ELSE_IF = { limit = { is_pop_category = specialist } set_variable = { which = lrsk_rj_popcount_per_delegate value = 200 } }
+			ELSE_IF = { limit = { is_pop_category = worker } set_variable = { which = lrsk_rj_popcount_per_delegate value = 300 } }
+			ELSE = { set_variable = { which = lrsk_rj_popcount_per_delegate value = 400 } }	# civilian or other
 
 			WHILE = { limit = { check_variable = { which = lrsk_rj_popgroup_popcount value > 0 } }
 				subtract_variable = { which = lrsk_rj_popgroup_popcount value = lrsk_rj_popcount_per_delegate }
@@ -1307,15 +1309,16 @@ country_event = {
 		name = lrsk_government_variety_pack_backend.1002.b
 		custom_tooltip = lrsk_government_variety_pack_backend.1002.b.tooltip
 
-		trigger = {
-			any_owned_planet = {
-				is_capital = no
-				pop_amount > 200
-				NOT = { has_building = building_colony_shelter }
-			}
-		}
-
 		allow = {
+			custom_tooltip = {
+				fail_text = lrsk_government_variety_pack_backend.1002.b.colonydev
+				success_text = lrsk_government_variety_pack_backend.1002.b.colonydev
+				any_owned_planet = {
+					is_capital = no
+					pop_amount > 200
+					capital_tier > 1
+				}
+			}
 			resource_stockpile_compare = {
 				resource = consumer_goods
 				value > 300
@@ -1358,6 +1361,7 @@ country_event = {
 		custom_tooltip = lrsk_government_variety_pack_backend.1002.c.tooltip
 
 		trigger = {
+			# This should almost always be the case... no custom fail text needed.
 			any_owned_pop_group = {
 				is_enslaved = no
 				is_being_purged = no
@@ -1367,6 +1371,11 @@ country_event = {
 		}
 
 		allow = {
+			custom_tooltip = {
+				fail_text = lrsk_government_variety_pack_backend.1002.c.cooldown
+				success_text = lrsk_government_variety_pack_backend.1002.c.cooldown
+				NOT = { has_country_flag = lrsk_gvp_rj_eg_called }
+			}
 			resource_stockpile_compare = {
 				resource = trade
 				value > 20
@@ -1380,6 +1389,7 @@ country_event = {
 		}
 
 		hidden_effect = {
+			set_timed_country_flag = { flag = lrsk_gvp_rj_eg_called years = 50 }
 			add_modifier = {
 				modifier = lrsk_gvp_empire_estates_general
 				days = 1800

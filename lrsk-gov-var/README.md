@@ -50,9 +50,11 @@ v9.1 (??/??/??) - New Job Scaling Effects (& Other Updates)
 -Royal Justice edict changes:
 --More costs are reduced by ruler level.
 --Bonuses from "default" option scale with ruler level.
+--"Estates General" option has a 50 year cooldown.
 --Resetting policy cooldowns is free for Reformer rulers.
 --Updated localization text.
 --Tweaked costs and benefits.
+--Ennoblement option is more transparent about requirements.
 --Event is now "diplomatic" style, showing your ruler in the capital.
 -Backend: The buildings involved in this update have more-or-less standard structures defined in inline scripts and use standard costs/timing.
 -Various typos fixed.
