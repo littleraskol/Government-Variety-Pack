@@ -1430,3 +1430,43 @@ country_event = {
 		}
 	}
 }
+
+
+# Testing tradition-scaling jobs
+country_event = {
+	id = lrsk_gvp_testing.33
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		# This can be set in lrsk_government_variety_pack_backend.1 to turn off testing events
+		NOT = { has_global_flag = lrsk_government_variety_pack_live_version }
+	}
+
+	immediate = {
+		# 3 trads = 30 jobs
+		IF = { limit = { has_valid_civic = lrsk_gov_var_civic_elected_clergy }
+			add_tradition = tr_harmony_adopt
+			add_tradition = tr_harmony_the_greater_good
+			add_tradition = tr_domination_adopt
+		}
+
+		# 5 trads = 50 jobs
+		IF = { limit = { has_valid_civic = lrsk_gov_var_civic_chivalry }
+			add_tradition = tr_enmity_adopt
+			add_tradition = tr_enmity_rise_to_the_occasion
+			add_tradition = tr_enmity_consumate_contrarian
+			add_tradition = tr_supremacy_adopt
+			add_tradition = tr_supremacy_master_shipwrights
+		}
+
+		# 4 trads = 40 jobs
+		IF = { limit = { has_valid_civic = lrsk_gov_var_civic_republicanism }
+			add_tradition = tr_aptitude_adopt
+			add_tradition = tr_aptitude_the_empire_needs_you
+			add_tradition = tr_politics_adopt
+			add_tradition = tr_politics_quid_pro_quo
+		}
+
+	}
+}
