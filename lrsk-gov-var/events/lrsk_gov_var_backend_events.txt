@@ -1444,11 +1444,7 @@ country_event = {
 		name = lrsk_government_variety_pack_backend.1002.f
 		custom_tooltip = lrsk_government_variety_pack_backend.1002.f.tooltip
 
-		trigger = { ruler = { NOR = {
-			has_trait = leader_trait_reformer
-			has_trait = leader_trait_reformer_2
-			has_trait = leader_trait_reformer_3
-		} } }
+		trigger = { lrsk_gvp_ruler_is_reformer = no }
 
 		allow = {
 			resource_stockpile_compare = {
@@ -1473,11 +1469,7 @@ country_event = {
 		name = lrsk_government_variety_pack_backend.1002.g
 		custom_tooltip = lrsk_government_variety_pack_backend.1002.g.tooltip
 
-		trigger = { ruler = { OR = {
-			has_trait = leader_trait_reformer
-			has_trait = leader_trait_reformer_2
-			has_trait = leader_trait_reformer_3
-		} } }
+		trigger = { lrsk_gvp_ruler_is_reformer = yes }
 
 		hidden_effect = {
 			reset_policy_cooldowns = yes
